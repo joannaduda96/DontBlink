@@ -1,0 +1,19 @@
+Our build system uses header only builds:
+	All includes go in one file which is the platform file that contains the entrypoint (e.x. WinDontBlink.cpp) this is the only source file.
+	
+Naming conventions:
+	variables, functions, and c macros should be lowercase, type names should be uppercase.
+	If something involves units or coordinate spaces or both prefix them, examples:
+		outScreenFromObj = screenFromView * viewFromWorldRotation() * viewFromWorldTrans * worldFromObj;
+		See how this has some implicit error checking, we know [screenFromView * worldFromObj] is wrong because the inner names don't match.
+	Note our game's unit of distance is defined in terms of the distance from a player to an object they are touching, i.e. when the player is standing at z = z0 against a wall the wall is at z = (z0 + 1.0)
+
+The following special comment keywords are extracted automatically:
+	@todo = Something we need to do.
+	@simplify = A simplification/code reduction we can do
+	@rename = Something that needs to be renamed.
+	@leak = A memory leak we don't care about addressing immediately (or maybe ever).
+	@bug = A bug.
+	@robustness = Something that needs either robustness testing or improvement.
+	@hack = A temporary hack that should be removed eventually.
+	@future = Something that doesn't need to be done in any immediate sense (or maybe ever), but would be quite nice to have.

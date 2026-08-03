@@ -1,0 +1,137 @@
+AISandbox.hpp:3:@todo spader fill out this class
+AssetTable.hpp:2:@todo removal, lifetime, streaming, etc.
+AssetTable.hpp:3:@todo not currently freeing file memory...ever
+AssetTable.hpp:4:@todo better error handling
+AssetTable.hpp:5:@future would be incredibly nice
+AssetTable.hpp:8:@todo move the const_str name to be in the asset itself
+AssetTableFunctions.hpp:38:@todo print asset name
+AssetTableFunctions.hpp:39:@todo handle these with fallback assets
+AssetTableFunctions.hpp:55:@todo (Harry) should these all be here?
+AssetTableFunctions.hpp:69:@todo take advantage of contiguity of certain aiMesh members
+AssetTableFunctions.hpp:169:@todo move this elsewhere so it only gets called once
+Camera.hpp:9:@rename pos
+Collider.hpp:2:@todo remove all of the draw functions from this file
+Collider.hpp:17:@rename ck_
+Collider.hpp:50:@rename extents
+Collider.hpp:55:@todo get rid of these, only editedboxes in the editor should have a color
+Collider.hpp:75:@simplify only need entrance distance
+Collider.hpp:218:@simplify replace most of the triple_product's in GJK
+Collider.hpp:355:@bug termination condition not perfect, infinitely looping may just need tweaks to the
+Collider.hpp:356:@robustness epsilon values
+Collider.hpp:706:@todo do this!!
+ColliderFunctions.hpp:2:@todo see Collider.hpp we should remove the draw functions
+ColliderFunctions.hpp:3:@todo remove this file
+Console.hpp:1:@todo ImGui currently defaults to malloc for allocation. Change this to use FoxLib allocators
+Console.hpp:2:@todo cleanup, maybe foxlib generic write when that gets done
+Console.hpp:3:@rename our naming conventions instead of imgui's
+ConsoleFunctions.hpp:54:@todo make this use a circular buffer and write anything we have a write function for
+dbImGui.hpp:1:@rename this file ImGuiDontBlink
+Draw.hpp:8:@todo make this a transform?
+Draw.hpp:16:@todo make circle mesh, see mesh
+DrawFunctions.hpp:27:@todo(thomas): Make the axes draw as unique colors instead of
+DrawFunctions.hpp:28:@todo(Joey) but this is pretty :(
+DrawFunctions.hpp:137:@todo make circle mesh, see mesh
+Editor.hpp:76:@todo use a widget instead and improve it in general
+Editor.hpp:131:@todo make this contain a collider_box along with the extra information it needs
+Editor.hpp:319:@todo get rid of this and make sure our console works without it
+Editor.hpp:335:@todo move to camera
+EditorFunctions.hpp:187:@todo move this elsewhere
+EditorFunctions.hpp:188:@todo should every layer have its own camera?
+EditorFunctions.hpp:204:@todo: reimplement this but not bad
+EditorFunctions.hpp:215:@todo get rid of this
+EditorFunctions.hpp:234:@todo move to camera
+EditorFunctions.hpp:240:@todo see the todo.org file, there's a lot of polish that needs to go into the moving/drawing entities code here
+EditorFunctions.hpp:376:@TODO(thomas): This should use a plane collider
+EditorFunctions.hpp:522:@todo put axes on top of grid but not on top of control point
+EditorFunctions.hpp:551:@todo same movement code for lights, probably should draw as spheres
+EditorFunctions.hpp:572:@todo remove me
+EmptySandbox.hpp:2:@rename Empty_
+Entity.hpp:2:@rename Component_ID
+Entity.hpp:10:@todo rename _
+Entity.hpp:26:@rename inconsistent with our usual from
+Entity.hpp:27:@todo maybe want to just start having xtype_from functions and overloading them with whatever type you give
+Entity.hpp:39:@todo pull out the asston of constants in this structure
+EntityFunctions.hpp:14:@todo spader make serialization work with the new asset table, should really just be storing the mesh name
+EntityFunctions.hpp:22:@todo spader
+EntityFunctions.hpp:23:@rename spader
+Game.cpp:3:@todo make the cursor have a global locked/unlocked and add a button to the game controls
+Game.cpp:4:@todo make update_during_break always have a fixed function instead of being a separate function pointer
+Game.cpp:230:@todo move all of the asset loading to the layers which use those assets
+Game.cpp:234:@rename _
+Game.cpp:377:@todo move this to platform layer
+Game.cpp:505:@todo pull this enum out so we don't have to access thru this namespace
+Game.cpp:530:@future Remember the last mode we had selected
+GameInput.hpp:1:@todo currently camera controls are hard coded, but we should be able to bind them
+GameInput.hpp:2:@todo Dont use hard coded deadzones
+GameInput.hpp:3:@todo take time into account where/if relevant
+GameInput.hpp:4:@todo average inputs over a frame since we will take more than one input per frame
+GameInput.hpp:5:@todo emulate mouse movement via joystick if mapped
+GameInput.hpp:6:@todo error handling for winapi functions that return error codes
+GameInput.hpp:7:@todo handle toggle keys like capslock
+GameInput.hpp:8:@todo handle scroll wheel
+GameInput.hpp:9:@todo make these use the proto definitions in GameSharedInput.hpp
+GameInput.hpp:10:@todo re-add the game pad and analog controls in general
+GameShared.hpp:35:@todo redo this whole system
+GameShared.hpp:37:@todo ifdef dev
+GameShared.hpp:42:@todo figure out if we should even keep these
+GameShared.hpp:49:@todo hotload these
+GameShared.hpp:58:@todo hotload these
+GameShared.hpp:59:@todo same as with meshes
+GameShared.hpp:65:@todo same as with meshes
+GameShared.hpp:69:@todo hotload these
+GameShared.hpp:81:@rename _sandbox
+GrepCommentsUnix.sh:5:@todo' >> $dir/ExtractedComments.txt
+Math.hpp:6:@todo these don't really belong in math
+Math.hpp:184:@todo i don't like this
+Math.hpp:185:@todo IMO just minimize the conversions
+Math.hpp:186:@todo ie we should only be converting when dealing directly with the user
+Math.hpp:325:@todo this should not be in degrees at all
+Math.hpp:326:@todo its really ugly because of all the conversions
+Math.hpp:349:@todo convert directly
+Mesh.hpp:29:@todo (Harry) move this to asset table if you still need it
+Mesh.hpp:30:@rename (Harry) _ize it if you add it back in
+Mesh.hpp:80:@todo figure out where this goes for hotloading
+MeshFunctions.hpp:1:@todo add an additional mask that doesn't bind unneeded attributes.
+MinkowskiVisualizerFunctions.hpp:45:@todo for foxlib: maxArray.size
+MinkowskiVisualizerFunctions.hpp:100:@todo put this into shader class
+MinkowskiVisualizerFunctions.hpp:101:@todo consider a batch debug draw class
+MinkowskiVisualizerFunctions.hpp:210:@todo split render function
+Physics.hpp:2:@rename _s
+Physics.hpp:36:@todo implement these and @remove dampen or vice versa
+Physics.hpp:38:@todo use the margin in Collider instead? @robustness tweak this so we never fall through the world
+PhysicsFunctions.hpp:1:@rename this file PhysicsSandbox
+PhysicsFunctions.hpp:31:@todo: make this in terms of seconds not ticks
+PhysicsFunctions.hpp:40:@bug falling through the world on reset
+PhysicsFunctions.hpp:115:@todo figure out how we want to approach this @bug this line is causing it to get stuck on walls
+PhysicsFunctions.hpp:123:@todo is this what i should be using for this
+PhysicsFunctions.hpp:132:@hack need to actually handle arbitrarily many collisions properly
+PhysicsFunctions.hpp:158:@todo what if we are jumping and we hit the ground but still have upward velocity
+PhysicsFunctions.hpp:213:@todo pull out into constant
+PhysicsFunctions.hpp:253:@todo dampen velocity
+Sandbox.hpp:4:@todo make sandboxes have a separate render function
+Sandbox.hpp:5:@todo get rid of update_during_break
+Serialization.hpp:52:@todo we really want to be able to disable exception handling altogether
+Shader.hpp:44:@rename _
+ShaderFunctions.hpp:85:@todo make a fallback shader
+ShaderFunctions.hpp:95:@todo we should either print a warning if we unbind a shader with destroy
+ShaderFunctions.hpp:104:@leak @todo delete uniform_handles or make it a maxed inline array or something
+ShaderFunctions.hpp:109:@todo cleanup and @rename
+SharedIncludes.hpp:62:@todo probably move this to cmake or another file like BuildOptions or something
+SharedIncludes.hpp:63:@todo make sure game works without this defined and in release mode
+SharedIncludes.hpp:64:@rename db_dev_build
+SharedIncludes.hpp:79:@todo constexpr, move these??
+WinDontBlink.cpp:44:@bug error invalid address on hotloading sometimes
+WinDontBlink.cpp:186:@todo nicer context initialization with better error handling
+WinDontBlink.cpp:337:@todo I think GetLastError resets, so we should make this pass in the error code
+WinDontBlink.cpp:377:@rename 
+WinDontBlink.cpp:471:@todo error handling for this
+WinDontBlink.cpp:489:@todo might be a more performant way to do this
+WinInput.hpp:2:@todo figure out what to do about imgui here
+WinInput.hpp:29:@todo find a good place to put this
+WinInput.hpp:36:@todo use the actively connected controller
+WinShared.hpp:2:@todo change file io with the asset table changes
+WinShared.hpp:3:@todo logging and better error handling
+WinShared.hpp:7:@rename nt_path
+WinSharedFunctions.hpp:1:@todo cleanups and @renames
+WinSharedFunctions.hpp:3:@todo there is a windows function that will format this into a nice string FormatMessage or some such
+WinSharedFunctions.hpp:4:@todo allow passing in an error code previously retrieved from GetLastError()

@@ -1,0 +1,1 @@
+grep --exclude="GrepComments.bat" --exclude="ExtractedComments.txt" --exclude="Coding Standards and Misc Info.txt" --exclude="todo.org" --exclude-dir=.git --line-number -rEIio "(@todo|@simplify|@rename|@leak|@bug|@robustness|@hack|@future).*" > ExtractedComments.txt

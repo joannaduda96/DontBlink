@@ -1,0 +1,89 @@
+* Level Editor
+- "Draw" colliders onto a level
+- JBlow save individual entities?
+- item-selector and cycler for picking what to draw
+  - little display showing what item you have picked right now
+- basic parsing for setting variables from command line
+- user-local configs
+- The new draggy controls are buggy, fix them up so they are consistent (Spader).
+- Have better input sharing with ImGui, don't let it steal our inputs (Spader).
+- After drawing a box the editor sometimes thinks you are immediately trying to drag move it (Spader).
+- Hide UI when manipulating widgets?
+* Input
+- Redo the input system to use fixed buffers for all the controls we care about (Thomas).
+- ImGuiWantInput steals inputs we want the game to have currently
+  namely when we are in the middle of doing something in the editor
+  and our mouse happens over its menu. Find a better way of handling this.
+- NOTE: below copied from WinInput.hpp
+- currently camera controls are hard coded, but we should be able to bind them
+- Dont use hard coded deadzones
+- take time into account where/if relevant
+- average inputs over a frame since we will take more than one input per frame
+- emulate mouse movement via joystick if mapped
+- error handling for winapi functions that return error codes
+- handle toggle keys like capslock
+- handle scroll wheel
+* Menus
+- Some kind of global thing shared by layers (for example some global keybinds)
+* Rendering
+- Implement deferred rendering.
+- Implement shadows.
+- Research/Implement particle effects.
+* Sound
+- Faders
+- Research ways to produce sounds via effects in music instead of traditional
+  sound effects or alternatively a way of making sound effects harmonize with
+  music.
+* Physics
+- Integrate and test GJK marginal based collision detection.
+- Handle deep collisions
+- Write GJK or some other general collision detection algorithm so we can have
+  better (arbitrary) colliders.
+- Write the blink code (Evan).
+- Experiment with lessening head tilt and bob when you're going real fast.
+- Jump pitch change
+- Experiment with camera shake on a hard landing?
+- Make current movement code work with collision detection
+- Make an oscillator as input for all these sine functions?
+- Fix the 'moving on ice' feeling you get from jumping and then going a
+  direction perpendicular to current one (in general add feedback for sharply
+  changing direction -- want it to feel more like a juke than a glide)
+* AI
+- Make it.
+- Pathfinding for colliders.
+* Bug Fixes
+- ImGui is currently using malloc/free (notably in the console)
+- the alt button is super broken -- doesn't release on keyup
+- hacky workaround for toggling the console in editor (the 5 frame refractory
+  period) (yes i just said refractory period)
+- thomas laptop: random complete loss of frame rate (but not like on every run,
+  just every once in a while -- fixed it first time by putting my computer out
+  of bitch mode)
+  - (@NOTE: Thomas) This happens now only when I make the grid really large (say
+    500x500). 25000 vertices doesn't seem like a ridiculous number, but I could
+    very well be wrong
+- Y-axis locked drag bugs out sometimes
+ along the Y axis.
+* Stylistic
+- Rename things to have underscores.
+- Make single output reference parameters just return values.
+- Make large things passed by const& just passed by value unless their address is used.
+* Hotloading
+- Hotload shaders.
+- Hotload assets.
+- Make a fallback shader (or just use one of our existing ones) in case a hotloaded shader has an error.
+- Make a fallback for each asset in case a hotloaded asset doesn't exist or has an error.
+* DONE 
+- Console commands
+- M-x func and C-char to do common things [note: implemented as ctrl to toggle
+  console :)]
+- Toggle for the camera
+- Save and load levels
+- layer switching is clean
+- Make the controller buzz buzz
+- fix rotations
+- Write actual steering code instead of directly converting linear velocity so the player has momentum and some resistance to turning while going very fast.
+- tune ramping of velocity on startup
+- Make the player keep his speed while moving instead of capping it to their
+  walk speed. 
+- Always smoothly apply head tilt and bob

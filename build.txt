@@ -1,0 +1,11 @@
+Add libraries to thirdParty directory: https://drive.google.com/file/d/1F9p3KuY2ixgqAffXEfijYPvaaVje8XFp/view?usp=sharing (should look like thirdParty/lib/debug etc. afterwards).
+Add foxlib to thirdParty directory: https://github.com/flayneorange/FoxLib (should look like thirdParty/FoxLib/FoxLib.hpp).
+Run cmake with visual studio 2017 64 bit generator. Use v141_xp platform toolset (-T "v141_xp" for cmake command line) or change it in project properties under general for all configurations.
+NOTE: CMake source directory is DontBlink/Source, not the main DontBlink directory.
+Your good to go!
+
+searchPath:
+	The game will by default search whatever directory it is run from (the build directory usually).
+	If it can't find the file there it will try to find a file called searchPath.txt.
+	If this file contains a path to the source directory (include a termining \ for the folder and NOTHING after that),
+	it will search there too.

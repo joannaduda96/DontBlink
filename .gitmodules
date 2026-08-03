@@ -1,0 +1,3 @@
+[submodule "thirdParty/FoxLib"]
+	path = thirdParty/FoxLib
+	url = https://github.com/flayneorange/FoxLib.git
